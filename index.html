@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Obalna dijaška skupnost (ODS)</title>
+    <meta name="description" content="Uradna spletna stran Obalne dijaške skupnosti: dogodki, projekti, novice in priložnosti za dijake z Obale. Vedno za dijake! | Sempre per gli studenti!" />
+    <meta name="theme-color" content="#0ea5e9" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Obalna dijaška skupnost (ODS)" />
+    <meta property="og:description" content="Vedno za dijake! | Sempre per gli studenti!" />
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ods: {
+                primary: '#0ea5e9', // sky-500
+                dark: '#0c4a6e',    // sky-900
+                sand: '#f5e6c8',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* Lightbox base */
+      .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50}
+      .lightbox img{max-width:90vw;max-height:85vh;border-radius:1rem;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+      .lightbox.show{display:flex}
+      .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+      .skip-link:focus{left:1rem;top:1rem;width:auto;height:auto;padding:.5rem 1rem;background:#fff;border-radius:.5rem;z-index:50}
+    </style>
+  </head>
+  <body class="bg-white text-slate-800 antialiased">
+    <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+
+    <!-- Top bar -->
+    <div class="w-full bg-ods-dark text-white text-sm">
+      <div class="mx-auto max-w-7xl px-4 py-2 flex items-center justify-between">
+        <p class="hidden sm:block">Obalna dijaška skupnost</p>
+        <div class="flex items-center gap-4">
+          <a href="https://www.instagram.com/obalnadijaskaskupnost" target="_blank" aria-label="Instagram" class="opacity-90 hover:opacity-100">@obalnadijaskaskupnost</a>
+          <a href="mailto:ods@soup.si" class="opacity-90 hover:opacity-100">ods@soup.si</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="flex items-center justify-between py-4">
+          <a href="#" class="flex items-center gap-3">
+            <img src="ODSLOG~1.JPG" alt="Logotip ODS" class="h-10 w-auto" />
+            <div class="leading-tight">
+              <span class="block font-semibold">Obalna dijaška skupnost</span>
+              <span class="block text-xs text-slate-500 italic">Vedno za dijake! | Sempre per gli studenti!</span>
+            </div>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden md:flex items-center gap-6" aria-label="Glavna navigacija">
+            <a href="#o-nas" class="hover:text-ods-primary">O nas</a>
+            <a href="#novice" class="hover:text-ods-primary">Novice</a>
+            <a href="#projekti" class="hover:text-ods-primary">Projekti</a>
+            <a href="#dogodki" class="hover:text-ods-primary">Dogodki</a>
+            <a href="#galerija" class="hover:text-ods-primary">Galerija</a>
+            <a href="#kontakt" class="hover:text-ods-primary">Kontakt</a>
+            <a href="#vkljuci-se" class="px-4 py-2 rounded-xl bg-ods-primary text-white hover:opacity-90">Vključi se</a>
+          </nav>
+
+          <!-- Mobile burger -->
+          <button id="burger" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200" aria-expanded="false" aria-controls="mobile-menu">
+            <i data-lucide="menu"></i>
+            <span class="sr-only">Meni</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200">
+        <div class="px-4 py-4 grid gap-2">
+          <a href="#o-nas" class="py-2">O nas</a>
+          <a href="#novice" class="py-2">Novice</a>
+          <a href="#projekti" class="py-2">Projekti</a>
+          <a href="#dogodki" class="py-2">Dogodki</a>
+          <a href="#galerija" class="py-2">Galerija</a>
+          <a href="#kontakt" class="py-2">Kontakt</a>
+          <a href="#vkljuci-se" class="mt-2 px-4 py-2 rounded-xl bg-ods-primary text-white w-full text-center">Vključi se</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="vsebina">
+      <!-- Hero -->
+      <section class="relative overflow-hidden">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-sky-50 via-white to-white"></div>
+        <div class="mx-auto max-w-7xl px-4 py-16 lg:py-24 grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              Skupaj gradimo <span class="text-ods-primary">mladinsko</span> prihodnost Obale
+            </h1>
+            <p class="mt-4 text-lg text-slate-600 max-w-prose">
+              ODS združuje dijakinje in dijake iz Kopra, Izole, Pirana in okolice. Organiziramo projekte, dogodke in zagovarjamo interese mladih.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <a href="#vkljuci-se" class="px-5 py-3 rounded-xl bg-ods-primary text-white hover:opacity-90">Pridruži se</a>
+              <a href="#novice" class="px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-400">Poglej, kaj dogaja</a>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="aspect-[4/3] w-full rounded-3xl bg-ods-primary/10 ring-1 ring-sky-100 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1529694157871-059f122b9b31?q=80&w=1600&auto=format&fit=crop" alt="Dijaki ob morju, skupnost in sodelovanje" class="w-full h-full object-cover"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- O nas -->
+      <section id="o-nas" class="py-16 lg:py-24">
+        <div class="mx-auto max-w-7xl px-4 grid lg:grid-cols-5 gap-10">
+          <div class="lg:col-span-2">
+            <h2 class="text-3xl font-bold">O nas</h2>
+            <p class="mt-4 text-slate-600">Smo predstavniško telo dijakov na Obali. Naša naloga je omogočati priložnosti za osebni in družbeni razvoj ter povezovati šole, društva in občine.</p>
+            <dl class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 ring-1 ring-slate-100">
+                <dt class="font-semibold">Poslanstvo</dt>
+                <dd class="text-slate-600 mt-1">Krepimo glas mladih in soustvarjamo boljšo skupnost.</dd>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 ring-1 ring-slate-100">
+                <dt class="font-semibold">Vrednote</dt>
+                <dd class="text-slate-600 mt-1">Spoštovanje, odgovornost, solidarnost, zaupanje in človečnost.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Vodstvo + skupinska fotografija -->
+          <div class="lg:col-span-3 grid gap-4">
+            <div class="rounded-2xl overflow-hidden ring-1 ring-slate-200">
+              <img src="Upravni%20odbor%202025-2026%201.jpeg" alt="Upravni odbor ODS 2025/26 – skupinska fotografija" class="w-full h-64 object-cover"/>
+            </div>
+            <div class="rounded-2xl p-6 ring-1 ring-slate-200">
+              <h3 class="font-semibold">Vodstvo ODS 2025/26</h3>
+              <ul class="mt-2 space-y-1 text-slate-700">
+                <li><strong>Predsednik:</strong> Mark Placer (Gimnazija Koper)</li>
+                <li><strong>Podpredsednik:</strong> Rudi Škerlič (SEPŠ) — vodja resorja za nacionalno in mednarodno sodelovanje</li>
+                <li><strong>Vodja resorja za izobraževanje in kulturo:</strong> Lara Radaković (SEPŠ)</li>
+                <li><strong>Vodja resorja za šport in obšolske dejavnosti:</strong> Brin Matović (SEPŠ)</li>
+                <li><strong>Vodja resorja za regionalni razvoj:</strong> Rebeka Alandžak (SEPŠ)</li>
+              </ul>
+              <h4 class="mt-4 font-semibold">Svetovalci UO</h4>
+              <ul class="mt-2 space-y-1 text-slate-700 text-sm">
+                <li>Una Balta — svetovalka za področje sociale</li>
+                <li>Nicola Štule — svetovalec za italijansko narodno skupnost in varstvo manjšinskih pravic</li>
+              </ul>
+              <p class="mt-4 text-slate-600 text-sm">V mandatu 2025/26 si prizadevamo za več povezovanja, priložnosti za dijake in močan glas mladih v lokalni skupnosti.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Novice -->
+      <section id="novice" class="py-16 lg:py-24 bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4">
+          <div class="flex items-end justify-between gap-4">
+            <h2 class="text-3xl font-bold">Novice</h2>
+            <a href="#" class="text-ods-primary hover:underline">Vse novice</a>
+          </div>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Nova objava: izvolitev vodstva -->
+            <article class="group rounded-3xl overflow-hidden ring-1 ring-slate-200 bg-white">
+              <img class="h-44 w-full object-cover" src="Upravni%20odbor%202025-2026%201.jpeg" alt="Novo vodstvo ODS 2025/26" />
+              <div class="p-5">
+                <h3 class="font-semibold group-hover:text-ods-primary">Novo vodstvo ODS za mandat 2025/26</h3>
+                <p class="mt-2 text-sm text-slate-600">Na 1. redni skupščini 1. oktobra 2025 je bil za predsednika izvoljen Mark Placer. UO bodo sestavljali še Rudi Škerlič, Lara Radaković, Brin Matović in Rebeka Alandžak.</p>
+                <blockquote class="mt-3 text-sm italic text-slate-700">»ODS bo v tem mandatu še bolj povezana in glasna skupnost dijakov.« — Mark Placer</blockquote>
+                <div class="mt-3 text-xs text-slate-500">Objavljeno 1. okt 2025</div>
+              </div>
+            </article>
+
+            <!-- Ostale (primer) -->
+            <article class="group rounded-3xl overflow-hidden ring-1 ring-slate-200 bg-white">
+              <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1600&auto=format&fit=crop" alt="Prostovoljci ob obali" />
+              <div class="p-5">
+                <h3 class="font-semibold group-hover:text-ods-primary">Čistilna akcija obale</h3>
+                <p class="mt-2 text-sm text-slate-600">Skupaj z lokalnimi društvi čistimo obalne poti – pridruži se!</p>
+                <div class="mt-3 text-xs text-slate-500">Objavljeno 28. sep 2025</div>
+              </div>
+            </article>
+            <article class="group rounded-3xl overflow-hidden ring-1 ring-slate-200 bg-white">
+              <img class="h-44 w-full object-cover" src="Mark%20Placer.jpg" alt="Predsednik ODS Mark Placer" />
+              <div class="p-5">
+                <h3 class="font-semibold group-hover:text-ods-primary">Intervju: Mark Placer</h3>
+                <p class="mt-2 text-sm text-slate-600">Kaj prinaša novi mandat in katere projekte lahko pričakujemo?</p>
+                <div class="mt-3 text-xs text-slate-500">Objavljeno 5. okt 2025</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projekti -->
+      <section id="projekti" class="py-16 lg:py-24">
+        <div class="mx-auto max-w-7xl px-4">
+          <h2 class="text-3xl font-bold">Naši projekti</h2>
+          <p class="mt-3 text-slate-600 max-w-2xl">Izvajamo stalne in sezonske projekte. Nekaj izpostavljenih:</p>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="p-6 rounded-3xl ring-1 ring-slate-200">
+              <div class="flex items-center gap-3"><i data-lucide="graduation-cap"></i><h3 class="font-semibold">Mentorski program</h3></div>
+              <p class="mt-2 text-slate-600">Povezujemo dijake prvega letnika s starejšimi mentorji.</p>
+            </div>
+            <div class="p-6 rounded-3xl ring-1 ring-slate-200">
+              <div class="flex items-center gap-3"><i data-lucide="heart"></i><h3 class="font-semibold">Skupnost & prostovoljstvo</h3></div>
+              <p class="mt-2 text-slate-600">Sodelujemo s lokalnimi NVO pri humanitarnih akcijah.</p>
+            </div>
+            <div class="p-6 rounded-3xl ring-1 ring-slate-200">
+              <div class="flex items-center gap-3"><i data-lucide="trophy"></i><h3 class="font-semibold">Šport & kultura</h3></div>
+              <p class="mt-2 text-slate-600">Turnirji, pohodi in kulturni večeri – za vsakogar nekaj.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dogodki -->
+      <section id="dogodki" class="py-16 lg:py-24 bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4">
+          <div class="flex items-end justify-between gap-4">
+            <h2 class="text-3xl font-bold">Prihajajoči dogodki</h2>
+            <a href="#" class="text-ods-primary hover:underline">Koledar</a>
+          </div>
+          <ul class="mt-6 divide-y divide-slate-200 rounded-3xl ring-1 ring-slate-200 bg-white">
+            <li class="p-5 grid sm:grid-cols-[140px_1fr_auto] gap-4 items-center">
+              <div class="text-sm text-slate-500">22. okt 2025 • 17:00</div>
+              <div>
+                <div class="font-semibold">Info večer za nove člane</div>
+                <div class="text-slate-600 text-sm">Mladinski center, Koper</div>
+              </div>
+              <a href="#vkljuci-se" class="px-4 py-2 rounded-xl bg-ods-primary text-white text-sm">Prijava</a>
+            </li>
+            <li class="p-5 grid sm:grid-cols-[140px_1fr_auto] gap-4 items-center">
+              <div class="text-sm text-slate-500">9. nov 2025 • 10:00</div>
+              <div>
+                <div class="font-semibold">Delavnica javnega nastopanja</div>
+                <div class="text-slate-600 text-sm">Gimnazija Koper</div>
+              </div>
+              <a href="#vkljuci-se" class="px-4 py-2 rounded-xl bg-ods-primary text-white text-sm">Prijava</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Galerija -->
+      <section id="galerija" class="py-16 lg:py-24">
+        <div class="mx-auto max-w-7xl px-4">
+          <h2 class="text-3xl font-bold">Galerija</h2>
+          <p class="mt-3 text-slate-600">Utrinki z naših aktivnosti.</p>
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <figure class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200">
+              <img src="Upravni%20odbor%202025-2026%201.jpeg" alt="Upravni odbor ODS 2025/26" class="w-full h-full object-cover group-hover:scale-105 transition"/>
+              <figcaption class="absolute inset-x-0 bottom-0 bg-black/50 text-white text-xs p-2">Upravni odbor 2025/26</figcaption>
+            </figure>
+            <figure class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200">
+              <img src="Upravni%20odbor%202025-2026%202.jpeg" alt="Upravni odbor ODS – druga fotografija" class="w-full h-full object-cover group-hover:scale-105 transition"/>
+              <figcaption class="absolute inset-x-0 bottom-0 bg-black/50 text-white text-xs p-2">Upravni odbor 2025/26 (2)</figcaption>
+            </figure>
+            <figure class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200">
+              <img src="Mark%20Placer.jpg" alt="Mark Placer, predsednik ODS" class="w-full h-full object-cover group-hover:scale-105 transition"/>
+              <figcaption class="absolute inset-x-0 bottom-0 bg-black/50 text-white text-xs p-2">Mark Placer — predsednik</figcaption>
+            </figure>
+            <figure class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200">
+              <img src="Predstavniki%20skupnosti%20dijakov%20na%20I.%20redni%20skup%C5%A1%C4%8Dini%20ODS.jpg" alt="Predstavniki skupnosti dijakov na 1. redni skupščini ODS" class="w-full h-full object-cover group-hover:scale-105 transition"/>
+              <figcaption class="absolute inset-x-0 bottom-0 bg-black/50 text-white text-xs p-2">Predstavniki skupnosti dijakov</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Lightbox overlay -->
+        <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Predogled fotografije">
+          <img src="" alt=""/>
+        </div>
+      </section>
+
+      <!-- CTA: Vključi se -->
+      <section id="vkljuci-se" class="py-16 lg:py-24 bg-gradient-to-br from-sky-50 via-white to-sand-50">
+        <div class="mx-auto max-w-7xl px-4 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 class="text-3xl font-bold">Vključi se v ODS</h2>
+            <p class="mt-3 text-slate-600">Iščeš priložnosti, da nekaj spremeniš? Pridruži se projektni ekipi ali postani prostovoljec.</p>
+            <ul class="mt-4 space-y-2 text-slate-700">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle" class="mt-0.5"></i><span>Pridobi izkušnje v organizaciji dogodkov</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle" class="mt-0.5"></i><span>Sodeluj z vrstniki in mentorji</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle" class="mt-0.5"></i><span>Soustvarjaj lokalne spremembe</span></li>
+            </ul>
+          </div>
+          <form class="rounded-3xl ring-1 ring-slate-200 p-6 bg-white grid gap-4" onsubmit="event.preventDefault(); alert('Hvala! Vaša prijava je zabeležena.'); this.reset();">
+            <div>
+              <label for="ime" class="block text-sm font-medium">Ime in priimek</label>
+              <input id="ime" name="ime" required class="mt-1 w-full rounded-xl border-slate-300 focus:border-ods-primary focus:ring-ods-primary" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium">E‑pošta</label>
+              <input id="email" type="email" name="email" required class="mt-1 w-full rounded-xl border-slate-300 focus:border-ods-primary focus:ring-ods-primary" />
+            </div>
+            <div>
+              <label for="interes" class="block text-sm font-medium">Kje želiš sodelovati?</label>
+              <select id="interes" name="interes" class="mt-1 w-full rounded-xl border-slate-300 focus:border-ods-primary focus:ring-ods-primary">
+                <option>Projekti</option>
+                <option>Komunikacije</option>
+                <option>Dogodki</option>
+                <option>Finance</option>
+              </select>
+            </div>
+            <div>
+              <label for="sporocilo" class="block text-sm font-medium">Sporočilo</label>
+              <textarea id="sporocilo" name="sporocilo" rows="4" class="mt-1 w-full rounded-xl border-slate-300 focus:border-ods-primary focus:ring-ods-primary" placeholder="Na kratko opiši svoje interese…"></textarea>
+            </div>
+            <button class="mt-2 px-5 py-3 rounded-xl bg-ods-primary text-white">Pošlji prijavo</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Kontakt -->
+      <section id="kontakt" class="py-16 lg:py-24">
+        <div class="mx-auto max-w-7xl px-4 grid lg:grid-cols-2 gap-10">
+          <div>
+            <h2 class="text-3xl font-bold">Kontakt</h2>
+            <p class="mt-3 text-slate-600">Piši nam ali nas spremljaj na družbenih omrežjih.</p>
+            <ul class="mt-4 space-y-2 text-slate-700">
+              <li class="flex items-center gap-3"><i data-lucide="mail"></i><a href="mailto:ods@soup.si" class="hover:underline">ods@soup.si</a></li>
+              <li class="flex items-center gap-3"><i data-lucide="instagram"></i><a href="https://www.instagram.com/obalnadijaskaskupnost" target="_blank" class="hover:underline">Instagram</a></li>
+              <li class="flex items-center gap-3"><i data-lucide="facebook"></i><a href="https://www.facebook.com/obalnadijaskaskupnost" target="_blank" class="hover:underline">Facebook</a></li>
+              <li class="flex items-center gap-3"><i data-lucide="music"></i><a href="https://www.tiktok.com/@obalnadijaskaskupnost" target="_blank" class="hover:underline">TikTok</a></li>
+              <li class="flex items-center gap-3"><i data-lucide="map-pin"></i><span>Koper, Slovenija</span></li>
+            </ul>
+          </div>
+          <div class="rounded-3xl overflow-hidden ring-1 ring-slate-200">
+            <iframe title="Zemljevid" src="https://www.openstreetmap.org/export/embed.html?bbox=13.706%2C45.522%2C13.76%2C45.56&amp;layer=mapnik" class="w-full h-72"></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-50">
+      <div class="mx-auto max-w-7xl px-4 py-8 flex flex-col items-center gap-4 text-sm text-slate-600">
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/obalnadijaskaskupnost" target="_blank" aria-label="Instagram" class="hover:text-ods-primary"><i data-lucide="instagram"></i></a>
+          <a href="https://www.facebook.com/obalnadijaskaskupnost" target="_blank" aria-label="Facebook" class="hover:text-ods-primary"><i data-lucide="facebook"></i></a>
+          <a href="https://www.tiktok.com/@obalnadijaskaskupnost" target="_blank" aria-label="TikTok" class="hover:text-ods-primary"><i data-lucide="music"></i></a>
+          <a href="mailto:ods@soup.si" aria-label="E-pošta" class="hover:text-ods-primary"><i data-lucide="mail"></i></a>
+        </div>
+        <p class="text-center">© <span id="year"></span> ODS — Vedno za dijake! | Sempre per gli studenti!</p>
+      </div>
+    </footer>
+
+    <script>
+      // Icons
+      lucide.createIcons();
+
+      // Mobile menu toggle
+      const burger = document.getElementById('burger');
+      const mobile = document.getElementById('mobile-menu');
+      burger?.addEventListener('click', () => {
+        const expanded = burger.getAttribute('aria-expanded') === 'true';
+        burger.setAttribute('aria-expanded', String(!expanded));
+        mobile.classList.toggle('hidden');
+      });
+
+      // Lightbox for gallery (works with figures)
+      const lightbox = document.getElementById('lightbox');
+      const figures = document.querySelectorAll('#galerija figure');
+      figures.forEach(fig => fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        lightbox.querySelector('img').src = img.getAttribute('src');
+        lightbox.querySelector('img').alt = img.getAttribute('alt');
+        lightbox.classList.add('show');
+      }));
+      lightbox?.addEventListener('click', () => lightbox.classList.remove('show'));
+
+      // Year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
